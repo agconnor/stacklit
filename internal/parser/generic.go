@@ -89,6 +89,8 @@ var extensionLanguageMap = map[string]string{
 	".cmake":      "cmake",
 	".mk":         "make",
 	".gleam":      "gleam",
+	".pine":       "pine",
+	".pinescript": "pine",
 	".dockerfile": "dockerfile",
 }
 

@@ -75,6 +75,26 @@ func TestMoreLanguages(t *testing.T) {
 			typeDefs:   map[string]string{"users": "email VARCHAR(255)", "public.orders": "user_id INT"},
 		},
 		{
+			name: "pine library", file: "sample.pine", language: "pine",
+			imports: []string{"TradingView/ta/7", "someUser/Utils/2"},
+			exports: []string{
+				`library "MathKit"`, "type Level", "enum Side",
+				"smooth(series float src, simple int len)",
+				"method bump(Level this, float amount = 1.0)",
+				"spread(series float high_, series float low_ = 0.0)",
+			},
+			notExports:  []string{"commentedOut", "privateHelper", "Hidden", "indicator"},
+			typeDefs:    map[string]string{"Level": `float price = na; string tag = "a // b"; int touches`, "Side": `long = "Long"; short`},
+			noTypeNames: []string{"Hidden"},
+		},
+		{
+			name: "pine indicator", file: "indicator.pine", language: "pine",
+			imports:    []string{"someUser/Utils/2"},
+			exports:    []string{`indicator "Trend, Bands (v2)"`, "type Band", "width(Band b)"},
+			notExports: []string{"Commented out", "label.new", "plot", "width(x)"},
+			typeDefs:   map[string]string{"Band": "float upper; float lower"},
+		},
+		{
 			name: "gdscript", file: "sample.gd", language: "gdscript",
 			exports:    []string{"Player", "signal died", "SPEED", "func take_damage(amount: int)", "Player.Inner"},
 			notExports: []string{"_ready", "_private_like"},
@@ -282,7 +302,6 @@ func TestMoreLanguages(t *testing.T) {
 		},
 	}
 
-	p := &TreeSitterParser{}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			path := "../../testdata/langs/" + tc.file
@@ -290,10 +309,7 @@ func TestMoreLanguages(t *testing.T) {
 			if err != nil {
 				t.Fatalf("read fixture: %v", err)
 			}
-			if !p.CanParse(path) {
-				t.Fatalf("CanParse(%s) = false", tc.file)
-			}
-			info, err := p.Parse(path, content)
+			info, err := ParseContent(path, content)
 			if err != nil {
 				t.Fatalf("Parse: %v", err)
 			}

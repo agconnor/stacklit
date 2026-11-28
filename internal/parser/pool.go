@@ -196,9 +196,10 @@ func headerLangOverride(rel, root string, info *FileInfo) {
 
 // parseCost estimates the peak bytes a tree-sitter parse of one file holds.
 // The GLR parser allocates roughly 6.5 KB per source byte plus a fixed floor
-// (measured on Python and TypeScript sources). Go uses the stdlib parser.
+// (measured on Python and TypeScript sources). Go uses the stdlib parser and
+// Pine Script a line scanner.
 func parseCost(rel string, size int) int64 {
-	if strings.HasSuffix(rel, ".go") {
+	if strings.HasSuffix(rel, ".go") || (&PineParser{}).CanParse(rel) {
 		return 0
 	}
 	return 24<<20 + int64(size)*6500

@@ -75,6 +75,8 @@ var sourceExtensions = map[string]bool{
 	".mk":         true,
 	".ps1":        true,
 	".gleam":      true,
+	".pine":       true,
+	".pinescript": true,
 	".json":       true,
 	".yaml":       true,
 	".yml":        true,

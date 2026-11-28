@@ -6,7 +6,7 @@ Key facts:
 - Install: `npx stacklit init`, `brew install glincker/tap/stacklit`, `npm install -g stacklit`, or `go install github.com/glincker/stacklit/cmd/stacklit@latest`.
 - Output: `stacklit.json` (index), a Mermaid dependency file (`DEPENDENCIES.md` by default, `output.mermaid` in `.stacklitrc.json`), `stacklit.html` (interactive map), `stacklit derive` (compact text map for prompts).
 - Deterministic: same repo gives the same bytes. Hard token budgets on queries (`--budget`).
-- Languages: 48 languages and formats in the index; the symbol graph (query, explain, impact, path, hubs, slice) covers 20 languages.
+- Languages: 49 languages and formats in the index; the symbol graph (query, explain, impact, path, hubs, slice) covers 20 languages.
 - Assistants: `stacklit setup` configures 26 targets, including Claude Code, Cursor, Aider, Codex, Gemini CLI, GitHub Copilot, Windsurf, Cline, Zed and a generic AGENTS.md. MCP server via `stacklit serve` (stdio, 15 tools, or `--profile minimal` for 4).
 - Privacy: no telemetry, no account, no upload. The generated HTML map requests small language logos from thesvg.org unless `STACKLIT_MAP_ICONS=off`. The only opt-in external call is `stacklit init --summary`.
 - Benchmarks: reproducible, no LLM calls, six pinned repos. The derived map is 137 to 1,351 tokens. The benchmark does not show a token saving over grep; it shows cheap orientation. Limitations are documented.
@@ -110,7 +110,7 @@ internal/graph/resolve.go
 | | |
 |---|---|
 | Index | `stacklit.json`, a Mermaid diagram (`DEPENDENCIES.md` by default, set with `output.mermaid`) and an interactive `stacklit.html` map |
-| Languages | 48 languages and formats indexed; symbol graph for 20 ([list](docs/LANGUAGES.md)) |
+| Languages | 49 languages and formats indexed; symbol graph for 20 ([list](docs/LANGUAGES.md)) |
 | Queries | `query`, `explain`, `impact`, `path`, `hubs`, `slice`, each with a hard `--budget` |
 | MCP | `stacklit serve`: 15 tools, or `--profile minimal` for 4 (about 230 tokens of schema) |
 | Hooks | git post-commit refresh; optional Claude Code hook that points a grepped identifier to its definition |
@@ -135,7 +135,7 @@ internal/graph/resolve.go
 
 ## Languages
 
-Stacklit indexes 48 languages and formats ([full table](docs/LANGUAGES.md)). Symbol graph and call edges (`query`, `slice`, `impact`) cover 20 of them.
+Stacklit indexes 49 languages and formats ([full table](docs/LANGUAGES.md)). Symbol graph and call edges (`query`, `slice`, `impact`) cover 20 of them.
 
 **Symbol graph and call edges (20)**
 
@@ -149,7 +149,7 @@ Stacklit indexes 48 languages and formats ([full table](docs/LANGUAGES.md)). Sym
 <table>
   <tr><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/shell/default.svg" alt="Shell" width="28" height="28"><br><sub>Shell</sub></td><td align="center" valign="top"><b>S</b><br><sub>SQL</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/godot/default.svg" alt="GDScript" width="28" height="28"><br><sub>GDScript</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vue/default.svg" alt="Vue / Svelte" width="28" height="28"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/svelte/default.svg" alt="Vue / Svelte" width="28" height="28"><br><sub>Vue / Svelte</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/terraform/default.svg" alt="Terraform / HCL" width="28" height="28"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/hcl/default.svg" alt="Terraform / HCL" width="28" height="28"><br><sub>Terraform / HCL</sub></td><td align="center" valign="top"><b>P</b><br><sub>Protobuf</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/clojure/default.svg" alt="Clojure" width="28" height="28"><br><sub>Clojure</sub></td><td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/r/dark.svg"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/r/light.svg" alt="R" width="28" height="28"></picture><br><sub>R</sub></td></tr>
   <tr><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/perl/default.svg" alt="Perl" width="28" height="28"><br><sub>Perl</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/julia/default.svg" alt="Julia" width="28" height="28"><br><sub>Julia</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/objectivec/default.svg" alt="Objective-C" width="28" height="28"><br><sub>Objective-C</sub></td><td align="center" valign="top"><b>G</b><br><sub>Groovy</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/nim/default.svg" alt="Nim" width="28" height="28"><br><sub>Nim</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/erlang/default.svg" alt="Erlang" width="28" height="28"><br><sub>Erlang</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/fsharp/default.svg" alt="F#" width="28" height="28"><br><sub>F#</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/fortran/default.svg" alt="Fortran" width="28" height="28"><br><sub>Fortran</sub></td></tr>
-  <tr><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/elm/default.svg" alt="Elm" width="28" height="28"><br><sub>Elm</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/powershell/default.svg" alt="PowerShell" width="28" height="28"><br><sub>PowerShell</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/gleam/default.svg" alt="Gleam" width="28" height="28"><br><sub>Gleam</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cmake/default.svg" alt="CMake" width="28" height="28"><br><sub>CMake</sub></td><td align="center" valign="top"><b>M</b><br><sub>Makefile</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg" alt="Dockerfile" width="28" height="28"><br><sub>Dockerfile</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/yaml/default.svg" alt="YAML / TOML / JSON" width="28" height="28"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/toml/default.svg" alt="YAML / TOML / JSON" width="28" height="28"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/json/default.svg" alt="YAML / TOML / JSON" width="28" height="28"><br><sub>YAML / TOML / JSON</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/graphql/default.svg" alt="GraphQL" width="28" height="28"><br><sub>GraphQL</sub></td></tr>
+  <tr><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/elm/default.svg" alt="Elm" width="28" height="28"><br><sub>Elm</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/powershell/default.svg" alt="PowerShell" width="28" height="28"><br><sub>PowerShell</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/gleam/default.svg" alt="Gleam" width="28" height="28"><br><sub>Gleam</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cmake/default.svg" alt="CMake" width="28" height="28"><br><sub>CMake</sub></td><td align="center" valign="top"><b>M</b><br><sub>Makefile</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg" alt="Dockerfile" width="28" height="28"><br><sub>Dockerfile</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/yaml/default.svg" alt="YAML / TOML / JSON" width="28" height="28"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/toml/default.svg" alt="YAML / TOML / JSON" width="28" height="28"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/json/default.svg" alt="YAML / TOML / JSON" width="28" height="28"><br><sub>YAML / TOML / JSON</sub></td><td align="center" valign="top"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/graphql/default.svg" alt="GraphQL" width="28" height="28"><br><sub>GraphQL</sub></td><td align="center" valign="top"><b>P</b><br><sub>Pine Script</sub></td></tr>
 </table>
 
 Anything else gets line counts and language detection.
@@ -704,10 +704,12 @@ Create `.stacklitrc.json` in the project root. The file is optional, and every k
 | `timestamps` | false | Writes `generated_at`. Off by default, so a committed index changes only when the code does. Env: `STACKLIT_TIMESTAMPS=1`. |
 | `git_activity` | false | Adds git hot and recent files to the index. Off by default for the same reason. Turn it on with this key or with `STACKLIT_GIT=1`. |
 | `steering` | `a` | Wording of the rules at the top of the generated `CLAUDE.md` or `AGENTS.md` block: `a`, `b`, `c`, `d` (strict, measured worse, not recommended) or `e` (routed, not yet measured). See [docs/SESSIONS.md](docs/SESSIONS.md). Env: `STACKLIT_STEERING`. |
+| `quiet_repo_files` | 5000 | A repo with fewer indexed source files than this gets no hook text at all from the session and subagent hooks. 0 turns it off. Env: `STACKLIT_QUIET_REPO_FILES`. |
 | `small_repo_files` | 600 | A repo with fewer indexed source files than this gets a one-line note instead of the digest, in the session hook and in `setup`. 0 turns it off. Env: `STACKLIT_SMALL_REPO_FILES`. |
 | `crawl_guard` | (installed mode) | Crawl guard mode: `off`, `nudge` or `redirect`. Env: `STACKLIT_CRAWL_GUARD`. |
 | `stats` | false | Appends a local usage log of `query`, `slice`, `explain` and `impact` calls. Env: `STACKLIT_STATS=1`. Never sent over the network. |
 | `map_icons` | remote | `remote` lets the HTML map request language logos from thesvg.org when you open it. `off` removes every remote URL and shows letters instead. Env: `STACKLIT_MAP_ICONS=off`. |
+| `map_layout` | flat | Module list layout in the map from `stacklit derive`. `flat` prints one line per module with its full path. `tree` prints one line per parent directory with the module names listed after it, which is shorter on repos with many sibling modules. Env: `STACKLIT_MAP_LAYOUT=tree`. |
 | `cache` | true | On-disk parse cache. `STACKLIT_NO_CACHE=1` disables it. |
 | `workers` | CPU count | Parser pool size. Env: `STACKLIT_WORKERS`. |
 | `parse_memory_mb` | 256 | Soft cap on the estimated memory of concurrent tree-sitter parses. A single file above the cap still parses, alone. Env: `STACKLIT_PARSE_MEMORY_MB` (0 disables the cap). |
@@ -740,6 +742,7 @@ Only files with recognised source extensions are scanned. Directories named `tes
 | `STACKLIT_ADAPTER_TIMEOUT_SEC`, `STACKLIT_ADAPTER_MAX_BYTES`, `STACKLIT_ADAPTER_MAX_ITEMS` | `ingest --adapter` | Adapter timeout, output size and item caps. Defaults: 60, 4194304, 5000. |
 | `STACKLIT_DIGEST_TOKENS` | `setup`, hooks | Token cap of the injected digest. Default 500. |
 | `STACKLIT_STEERING` | `setup`, `guide`, `serve` | Steering wording variant `a`, `b`, `c`, `d` or `e`. `d` also selects the older MCP and guide wording. |
+| `STACKLIT_QUIET_REPO_FILES` | hooks | Source file count below which the session and subagent hooks stay silent. Default 5000, 0 off. |
 | `STACKLIT_SMALL_REPO_FILES` | `setup`, hooks | Source file count below which a repo gets the small repo note instead of the digest. Default 600, 0 off. |
 | `STACKLIT_QUERY_NEXT`, `STACKLIT_FLOW_WORDS`, `STACKLIT_QUERY_SPREAD_DIRS`, `STACKLIT_QUERY_SPREAD_TOP`, `STACKLIT_QUERY_FLATNESS` | `query` | The "also ranked" line: files listed (default 4, 0 off), flow word list, and the spread test (defaults 4, 5, 0.5). |
 | `STACKLIT_IMPACT_SCAN`, `STACKLIT_IMPACT_SCAN_MAX` | `impact` | `0` stops `impact` from reading script sources to confirm importers. The cap sets how many files are read (default 20000). |
@@ -1088,7 +1091,7 @@ Next: [Quickstart](USAGE.md#first-run), or the full [usage guide](USAGE.md).
 
 # Languages
 
-Stacklit indexes 48 languages and formats. Each row shows what is extracted. Any other language gets line counts and language detection only. Logos load from the thesvg icon set; languages without a logo there show no icon.
+Stacklit indexes 49 languages and formats. Each row shows what is extracted. Any other language gets line counts and language detection only. Logos load from the thesvg icon set; languages without a logo there show no icon.
 
 | Logo | Language | Extracts |
 |------|----------|----------|
@@ -1135,12 +1138,14 @@ Stacklit indexes 48 languages and formats. Each row shows what is extracted. Any
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg" alt="Dockerfile" width="24" height="24"> | Dockerfile | base images, build stages, exposed ports |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/yaml/default.svg" alt="YAML / TOML / JSON" width="24" height="24"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/toml/default.svg" alt="YAML / TOML / JSON" width="24" height="24"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/json/default.svg" alt="YAML / TOML / JSON" width="24" height="24"> | YAML / TOML / JSON | top-level keys (capped, see below) |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/graphql/default.svg" alt="GraphQL" width="24" height="24"> | GraphQL | object/interface/enum/input/union/scalar types with fields, named operations and fragments |
+|  | Pine Script | library imports, indicator/strategy/library declarations, functions and methods, types and enums with members, exported constants. A library lists only `export` items. `study` counts as `indicator` |
 
 ## Limits and parser notes
 
 - **Config files** (YAML, TOML, JSON) report at most `STACKLIT_CONFIG_KEY_CAP` top-level keys (default 40). Files above `STACKLIT_CONFIG_MAX_BYTES` (default 262144) skip key extraction.
 - **Skipped files**: lockfiles and the generated `stacklit.json` are not indexed.
-- **Parsers**: Go uses the Go standard library. Every other row uses tree-sitter.
+- **Parsers**: Go uses the Go standard library. Shell and Pine Script use line scanners. Every other row uses tree-sitter.
+- **Pine Script** (`.pine`, `.pinescript`) is scanned because the tree-sitter library has no grammar for it. The scanner reads declarations only, so an unclosed bracket can hide the declarations after it. Library imports name published TradingView libraries. They are read but do not appear in the index and do not create dependency edges.
 - **SQL**: `$$` function bodies are masked before parsing, so the statements after them still extract.
 - **Groovy** falls back to line patterns where the grammar fails.
 - **`.m` files** are treated as Objective-C.
@@ -1308,8 +1313,9 @@ Other consumers of the index:
 `internal/parser/parser.go` keeps an ordered registry. For each file, it uses the first parser whose `CanParse` accepts the file.
 
 1. **`GoParser`** uses the standard library `go/parser`. It gives exact signatures and struct fields, with no external dependency.
-2. **`TreeSitterParser`** handles TypeScript, JavaScript, TSX, JSX, Python, Rust, Java, C#, Ruby, PHP, Kotlin, Swift, C and C++. It uses a pure-Go tree-sitter runtime (no cgo). The binary therefore cross-compiles to every release target without a C toolchain. Each language has an extractor in `internal/parser/ts_*.go`.
-3. **`GenericParser`** is the fallback. It records only the line count and language.
+2. **`PineParser`** scans Pine Script in one pass, splitting it into statements while tracking strings, comments and brackets. The tree-sitter library has no Pine grammar, and the module index only needs declarations, imports and type members, so this avoids forking the library or maintaining a grammar. Revisit it if Pine joins the symbol graph or real scripts keep breaking the scanner.
+3. **`TreeSitterParser`** handles TypeScript, JavaScript, TSX, JSX, Python, Rust, Java, C#, Ruby, PHP, Kotlin, Swift, C and C++. It uses a pure-Go tree-sitter runtime (no cgo). The binary therefore cross-compiles to every release target without a C toolchain. Each language has an extractor in `internal/parser/ts_*.go`.
+4. **`GenericParser`** is the fallback. It records only the line count and language.
 
 To add a language, write an extractor and register it in `tsLangMap`. See [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 

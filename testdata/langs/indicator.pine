@@ -1,0 +1,16 @@
+//@version=6
+indicator(title = "Trend, Bands (v2)", overlay = true)
+
+import someUser/Utils/2 as u
+
+// strategy("Commented out")
+type Band
+    float upper
+    float lower
+
+width(Band b) => b.upper - b.lower
+
+if barstate.islast
+    label.new(bar_index, high, "width(x) =>")
+
+plot(close, title = "Close")

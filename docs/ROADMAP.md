@@ -36,11 +36,11 @@ What the benchmark shows: 2 of the 30 tasks missed because a symbol was unexport
 
 ## 3. Languages
 
-Shipped: Go, TypeScript, JavaScript, Python, Rust, Java, C#, Ruby, PHP, Kotlin, Swift, C and C++. Unreleased (0.5.0): 48 languages and formats in total.
+Shipped: Go, TypeScript, JavaScript, Python, Rust, Java, C#, Ruby, PHP, Kotlin, Swift, C and C++. Unreleased (0.5.0): 49 languages and formats in total.
 
 | Item | Status |
 |------|--------|
-| Import and export extraction for more languages (Scala, Dart, Elixir, Lua, Zig, shell, SQL, Vue, Svelte, Terraform, Protobuf, Haskell, OCaml and more, 48 in total) | Unreleased (0.5.0) |
+| Import and export extraction for more languages (Scala, Dart, Elixir, Lua, Zig, shell, SQL, Vue, Svelte, Terraform, Protobuf, Haskell, OCaml, Pine Script and more, 49 in total) | Unreleased (0.5.0) |
 | Audit existing extractors (C#, Ruby, PHP, Swift, C and C++, Kotlin) against what the README claims, with fixtures | Unreleased (0.5.0) |
 | Per-language precision and recall reported in the benchmark | Planned |
 

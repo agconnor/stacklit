@@ -1,6 +1,6 @@
 # Languages
 
-Stacklit indexes 48 languages and formats. Each row shows what is extracted. Any other language gets line counts and language detection only. Logos load from the thesvg icon set; languages without a logo there show no icon.
+Stacklit indexes 49 languages and formats. Each row shows what is extracted. Any other language gets line counts and language detection only. Logos load from the thesvg icon set; languages without a logo there show no icon.
 
 | Logo | Language | Extracts |
 |------|----------|----------|
@@ -47,12 +47,14 @@ Stacklit indexes 48 languages and formats. Each row shows what is extracted. Any
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg" alt="Dockerfile" width="24" height="24"> | Dockerfile | base images, build stages, exposed ports |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/yaml/default.svg" alt="YAML / TOML / JSON" width="24" height="24"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/toml/default.svg" alt="YAML / TOML / JSON" width="24" height="24"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/json/default.svg" alt="YAML / TOML / JSON" width="24" height="24"> | YAML / TOML / JSON | top-level keys (capped, see below) |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/graphql/default.svg" alt="GraphQL" width="24" height="24"> | GraphQL | object/interface/enum/input/union/scalar types with fields, named operations and fragments |
+|  | Pine Script | library imports, indicator/strategy/library declarations, functions and methods, types and enums with members, exported constants. A library lists only `export` items. `study` counts as `indicator` |
 
 ## Limits and parser notes
 
 - **Config files** (YAML, TOML, JSON) report at most `STACKLIT_CONFIG_KEY_CAP` top-level keys (default 40). Files above `STACKLIT_CONFIG_MAX_BYTES` (default 262144) skip key extraction.
 - **Skipped files**: lockfiles and the generated `stacklit.json` are not indexed.
-- **Parsers**: Go uses the Go standard library. Every other row uses tree-sitter.
+- **Parsers**: Go uses the Go standard library. Shell and Pine Script use line scanners. Every other row uses tree-sitter.
+- **Pine Script** (`.pine`, `.pinescript`) is scanned because the tree-sitter library has no grammar for it. The scanner reads declarations only, so an unclosed bracket can hide the declarations after it. Library imports name published TradingView libraries. They are read but do not appear in the index and do not create dependency edges.
 - **SQL**: `$$` function bodies are masked before parsing, so the statements after them still extract.
 - **Groovy** falls back to line patterns where the grammar fails.
 - **`.m` files** are treated as Objective-C.

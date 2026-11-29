@@ -217,3 +217,20 @@ func TestToolStateDirsIgnored(t *testing.T) {
 		t.Fatal("source files must be kept")
 	}
 }
+
+func TestWalkIncludesPineScripts(t *testing.T) {
+	root := t.TempDir()
+	for _, name := range []string{"lib.pine", "old.pinescript"} {
+		if err := os.WriteFile(filepath.Join(root, name), []byte("//@version=6\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	files, err := walker.Walk(root, nil)
+	if err != nil {
+		t.Fatalf("Walk returned error: %v", err)
+	}
+	sort.Strings(files)
+	if got := strings.Join(files, ","); got != "lib.pine,old.pinescript" {
+		t.Errorf("Walk = %q, want both Pine files", got)
+	}
+}

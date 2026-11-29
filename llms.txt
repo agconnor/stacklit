@@ -6,7 +6,7 @@ Key facts:
 - Install: `npx stacklit init`, `brew install glincker/tap/stacklit`, `npm install -g stacklit`, or `go install github.com/glincker/stacklit/cmd/stacklit@latest`.
 - Output: `stacklit.json` (index), a Mermaid dependency file (`DEPENDENCIES.md` by default, `output.mermaid` in `.stacklitrc.json`), `stacklit.html` (interactive map), `stacklit derive` (compact text map for prompts).
 - Deterministic: same repo gives the same bytes. Hard token budgets on queries (`--budget`).
-- Languages: 48 languages and formats in the index; the symbol graph (query, explain, impact, path, hubs, slice) covers 20 languages.
+- Languages: 49 languages and formats in the index; the symbol graph (query, explain, impact, path, hubs, slice) covers 20 languages.
 - Assistants: `stacklit setup` configures 26 targets, including Claude Code, Cursor, Aider, Codex, Gemini CLI, GitHub Copilot, Windsurf, Cline, Zed and a generic AGENTS.md. MCP server via `stacklit serve` (stdio, 15 tools, or `--profile minimal` for 4).
 - Privacy: no telemetry, no account, no upload. The generated HTML map requests small language logos from thesvg.org unless `STACKLIT_MAP_ICONS=off`. The only opt-in external call is `stacklit init --summary`.
 - Benchmarks: reproducible, no LLM calls, six pinned repos. The derived map is 137 to 1,351 tokens. The benchmark does not show a token saving over grep; it shows cheap orientation. Limitations are documented.

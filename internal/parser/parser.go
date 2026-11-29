@@ -31,6 +31,7 @@ var registry []Parser
 func init() {
 	registry = []Parser{
 		&GoParser{},
+		&PineParser{},
 		&TreeSitterParser{},
 		&GenericParser{},
 	}

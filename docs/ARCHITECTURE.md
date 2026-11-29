@@ -40,8 +40,9 @@ Other consumers of the index:
 `internal/parser/parser.go` keeps an ordered registry. For each file, it uses the first parser whose `CanParse` accepts the file.
 
 1. **`GoParser`** uses the standard library `go/parser`. It gives exact signatures and struct fields, with no external dependency.
-2. **`TreeSitterParser`** handles TypeScript, JavaScript, TSX, JSX, Python, Rust, Java, C#, Ruby, PHP, Kotlin, Swift, C and C++. It uses a pure-Go tree-sitter runtime (no cgo). The binary therefore cross-compiles to every release target without a C toolchain. Each language has an extractor in `internal/parser/ts_*.go`.
-3. **`GenericParser`** is the fallback. It records only the line count and language.
+2. **`PineParser`** scans Pine Script in one pass, splitting it into statements while tracking strings, comments and brackets. The tree-sitter library has no Pine grammar, and the module index only needs declarations, imports and type members, so this avoids forking the library or maintaining a grammar. Revisit it if Pine joins the symbol graph or real scripts keep breaking the scanner.
+3. **`TreeSitterParser`** handles TypeScript, JavaScript, TSX, JSX, Python, Rust, Java, C#, Ruby, PHP, Kotlin, Swift, C and C++. It uses a pure-Go tree-sitter runtime (no cgo). The binary therefore cross-compiles to every release target without a C toolchain. Each language has an extractor in `internal/parser/ts_*.go`.
+4. **`GenericParser`** is the fallback. It records only the line count and language.
 
 To add a language, write an extractor and register it in `tsLangMap`. See [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 

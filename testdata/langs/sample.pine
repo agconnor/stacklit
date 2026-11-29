@@ -1,0 +1,38 @@
+//@version=6
+// @description Helpers for moving averages.
+library("MathKit", overlay = true)
+
+import TradingView/ta/7 as tvta
+import someUser/Utils/2
+
+// export commentedOut(x) =>
+export type Level
+    float price = na
+    // int hidden = 0
+    string tag = "a // b"
+
+    int touches
+
+export enum Side
+    long = "Long"
+    short
+
+export smooth(series float src, simple int len) =>
+    ta.ema(src, len)
+
+export method bump(Level this, float amount = 1.0) =>
+    this.price += amount
+
+export spread(
+  series float high_,
+  series float low_ = 0.0  // fallback (see docs)
+) =>
+    high_ - low_
+
+privateHelper(x) =>
+    x * 2
+
+type Hidden
+    int n
+
+note = "indicator('not real') =>"
